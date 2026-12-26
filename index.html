@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <title>Sprite Machine</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script type="module" src="workbench.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="station">Pixelation Creation Station</p>
+      <h1>Sprite Machine</h1>
+    </header>
+    <div class="workbench">
+      <section class="controls" aria-labelledby="grid-title">
+        <h2 id="grid-title">Sheet &amp; grid</h2>
+        <label for="source">Sprite sheet (.png)</label>
+        <input id="source" type="file" accept="image/png,.png">
+        <p id="dimensions">Choose a PNG to begin.</p>
+        <form id="grid">
+          <div class="fields">
+            <label>Frame width (px)<input name="frameWidth" type="number" min="1" step="1" value="32" required></label>
+            <label>Frame height (px)<input name="frameHeight" type="number" min="1" step="1" value="32" required></label>
+            <label>Spacing (px)<input name="spacing" type="number" min="0" step="1" value="0" required></label>
+            <label>Outer margin (px)<input name="margin" type="number" min="0" step="1" value="0" required></label>
+          </div>
+        </form>
+        <p id="status" role="status"></p>
+        <button type="button" id="export" disabled>Export manifest</button>
+      </section>
+      <section class="preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">Frame preview</h2>
+        <div class="stage"><canvas id="frame" width="1" height="1" aria-label="Current sprite frame" role="img" hidden></canvas></div>
+        <div class="transport">
+          <button type="button" id="previous" disabled>Previous</button>
+          <button type="button" id="play" disabled>Play</button>
+          <button type="button" id="next" disabled>Next</button>
+        </div>
+        <p id="position">No frames</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
